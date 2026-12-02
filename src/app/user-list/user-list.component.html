@@ -1,0 +1,16 @@
+<section class="card">
+    <h2>Registered Users</h2>
+  
+    <p *ngIf="userService.users.length === 0" class="empty">No users registered yet.</p>
+  
+    <ul>
+      <li
+        *ngFor="let user of userService.users; let i = index"
+        [class.weak]="user.passwordLength < 5"
+        (click)="deleteUser(i)"
+        title="Click to delete"
+      >
+        {{ user.username }}
+      </li>
+    </ul>
+  </section>

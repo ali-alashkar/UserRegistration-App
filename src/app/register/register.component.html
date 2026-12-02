@@ -1,0 +1,18 @@
+<section class="card">
+    <h2>Register</h2>
+  
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" type="text" [(ngModel)]="username" (keyup.enter)="signUp()" />
+    </div>
+  
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" type="password" [(ngModel)]="password" (keyup.enter)="signUp()" />
+    </div>
+  
+    <button (click)="signUp()">Sign Up</button>
+  
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+    <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+  </section>
